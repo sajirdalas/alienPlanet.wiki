@@ -45,8 +45,8 @@ The only function exported by reddit.js is the **checkIfOnReddit()** function th
 
 * **Found:** _Boolean_, if the link has been posted on reddit before. False also if there was an error.
 * **posts:** _Array_, an array of json objects containing each of the reddit posts where the link has been summited and their data. This is taken directly from the response, so refer to the reddit API for more details. This returns an empty object if no posts have been found.
-* *checkedUrl:** _String_, the url that was just checked.
-* *error:** _String_, "none" if there was no error, "network" if reddit returned an error.
+* **checkedUrl:** _String_, the url that was just checked.
+* **error:** _String_, "none" if there was no error, "network" if reddit returned an error.
 
 ## panelHelper.js
 
