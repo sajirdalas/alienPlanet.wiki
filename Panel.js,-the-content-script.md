@@ -19,3 +19,9 @@ The first is a "See on reddit" button. When clicked this button will send a "new
 The second is a "Back to List" button. When clicked this button will send a "goBack" message to main.js. The main script will then change the panel into list mode using the reddit object stored in the tabMap.
 
 Both these buttons are styled by reddit.css which is loaded into the panel.
+
+### reddit.css
+
+Reddit.css is loaded into the panel when it is created. Reddit.css is able to affect any content in the panel, so we use it to play around with the reddit mobile interface in order to hide unneeded elements, buttons, links, images, thumbnails, etc and maximize the use of space.
+
+The advantage of using this to modify reddit mobile to fit our needs rather than making our own html reddit interface is not having to deal with the reddit API and still retain the ability to upvote/downvote.
