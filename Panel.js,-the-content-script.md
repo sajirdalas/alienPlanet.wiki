@@ -9,3 +9,13 @@ When the "clearList" message is received all elements on the list are removed an
 When the "setNotFoundMessage" message is received the message in the center of the page is set based on the payload.
 
 The script is also able to send the "redditMode" message to main.js to request the resizing of the panel and the "contentScriptReady" message to announce that the entire script has been read and is ready to receive to receive messages.
+
+## The content script on Reddit Mode
+
+The content script is still ran when the panel is displaying a reddit thread. When panel.js detects that the current url in the panel is on reddit two new buttons are added to the existing HTML. 
+
+The first is a "See on reddit" button. When clicked this button will send a "newTab" message to main.js with the reddit thread URL. The main.js script will receive the message and open a new tab with the url.
+
+The second is a "Back to List" button. When clicked this button will send a "goBack" message to main.js. The main script will then change the panel into list mode using the reddit object stored in the tabMap.
+
+Both these buttons are styled by reddit.css which is loaded into the panel.
