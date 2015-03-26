@@ -10,7 +10,6 @@ Since this add-on needs to keep track and display something different for each l
 Additionally, ever panel on tabMap is added a set of properties with information regarding the tab associated with the panel:
 
 * **tabMap[tab.id].lastURL:** _string_, the last URL the tab was pointing to.
-* **tabMap[tab.id].buttonState:** _boolean_, the button on the add on bar with the reddit logo is either grey (when the current link has not been posted on reddit) or blue (when the current link has been posted). This variable keeps track of the button's color. False is grey and true is blue.
 * **tabMap[tab.id].viewState:** _Number_, The current state of the panel, see the next section for more details.
 * **tabMap[tab.id].redditPosts:** _Object_, The json object associated with the reddit posts of the current panel as returned by reddit.js (see below for details on this object).
 
