@@ -67,9 +67,9 @@ The panel helper is the other script imported by main.js. It exports the functio
 * **panelListMode**: That sets a panel into state 1.
 * **panelRedditMode**: That sets a panel into state 2.
 
-There is some noteworthy comments to be made about the way states are switched for a panel. When a panel is switched to state 0 or 1 its contents need to be reset. If the panel was already on state 0 or 1 this is simply done by sending a message to the content script in the panel (panel.js), and the content script takes care of hiding, adding or removing elements to reach the desired stage.
+There is some noteworthy comments to be made about the way states are switched for a panel. When a panel is switched to state 0 or 1 its contents need to be reset. This is simply done by sending a message to the content script in the panel (panel.js), and the content script takes care of hiding, adding or removing elements to reach the desired stage.
 
-However, if the panel is in state 2 (reddit mode) we run into several problems. All of them are related to the panel.contentURL property on the panel and its bugs in the SDK. The contentURL is supposed to return the current URL of the said panel. If changed, it should load the new URL immediately and the content Script is ran again.
+However, if the panel is in state 2 (reddit mode) we original run into several problems (This has been solved. See below). All of them are related to the panel.contentURL property on the panel and its bugs in the SDK. The contentURL is supposed to return the current URL of the said panel. If changed, it should load the new URL immediately and the content Script is ran again.
 
 The first problem I ran into was the fact if contentURL is set to the same URL it is currently set to the content script is never ran again. The content script remains unresponsive no matter what. This bug was reported [here](https://bugzilla.mozilla.org/show_bug.cgi?id=1142551). This could simply be avoided by checking the contentURL before setting it up.
 
@@ -79,4 +79,4 @@ The third problem is that sometimes setting the contentURL to the path to panel.
 
 It is easy to see why these three bugs working all together make it impossible to reset the panel in an easy manner. A first solution was to forget about showing external URLs on the panel and have reddit on an iframe, but as far as I am able to tell reddit is blocked on iframes.
 
-So in order to work around these problems when the panel is in state 2, showing reddit, and it requires a reset the entire panel is destroyed and created again, copying over all the properties. The new panel is returned to the callback and is up to the callback to update the tabMap.
+The final solution was to simply create our own Reddit html interface, fetch the JSON comments from the Reddit API and populate our HTML through javascript.
