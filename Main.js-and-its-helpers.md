@@ -41,7 +41,7 @@ The panel is 500x700 pixels and displays a reddit thread on reddit mobile (compa
 
 Reddit.js is one of the scripts imported by main.js. It includes all the functions necessary for communicating with reddit and returning data regarding a link on reddit. 
 
-The only function exported by reddit.js is the **checkIfOnReddit()** function that takes a url and a callback as parameters. After checking the callback is executed with an object with 4 properties:
+One of the functions exported by reddit.js is the **checkIfOnReddit()** function that takes a url and a callback as parameters. After checking the callback is executed with an object with 4 properties:
 
 * **Found:** _Boolean_, if the link has been posted on reddit before. False also if there was an error.
 * **posts:** _Array_, an array of json objects containing each of the reddit posts where the link has been summited and their data. This is taken directly from the response, so refer to the reddit API for more details. This returns an empty object if no posts have been found.
