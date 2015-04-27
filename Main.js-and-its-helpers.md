@@ -50,6 +50,15 @@ One of the functions exported by reddit.js is the **checkIfOnReddit()** function
 
 Thanks to code taken from [Reddit Submission Finder](https://github.com/ntv1000/reddit-submission-finder) (big thanks to ntv1000 for that), the search functionality is enhanced by generating a list of possible links to check reddit for (with and without http, https, and so on). Each link is checked in parallel (asynchronously) keeping an array of the results and a counter of how many have been checked. After all links are checked all the results are put together into one and sent into the callback.
 
+Another exported function is **getEmpyRedditPostsObject()**, which simply returns and object with all the parameters used by the checkIfOnReddit() but with the current format 
+
+    {detected:false, posts:[], checkedUrl: "", error:"none"}
+
+The last exported function is **getRedditComments()** that takes an url and a callback. This function makes a request for the reddit comments on a reddir URL and returns and object with two parameters:
+
+* **comments:** _Object_, a JSON object with the reddit comments.
+* **error:** _String_, "none" if there was no error, "network" if reddit returned an error.
+
 ## panelHelper.js
 
 The panel helper is the other script imported by main.js. It exports the functions used to switch a panel to any of the three stages by resetting, resizing and sending relevant data to the panel:
